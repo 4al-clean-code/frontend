@@ -28,6 +28,36 @@ Port 5173 déjà pris ? Changer le port :
 npm run dev -- --port 5174
 ```
 
+## Lancer les tests
+
+Tests avec Vitest et Testing Library, plus les règles d'architecture hexagonale (ArchUnitTS) :
+
+```bash
+npm test
+```
+
+En mode watch :
+
+```bash
+npm run test:watch
+```
+
+## Couverture de code
+
+```bash
+npm run coverage
+```
+
+Le rapport est généré dans `coverage/index.html`.
+
+## Architecture
+
+Le code suit une architecture hexagonale, vérifiée par `src/architecture.test.ts` :
+
+- `src/domain/` : ne dépend ni de `application/` ni de `infrastructure/`
+- `src/application/` : ne dépend pas de `infrastructure/`
+- `src/infrastructure/` : adaptateurs (API, UI…)
+
 ## Vérifier le code
 
 ```bash
