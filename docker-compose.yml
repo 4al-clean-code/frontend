@@ -1,0 +1,5 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
