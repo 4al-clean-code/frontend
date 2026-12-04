@@ -1,6 +1,5 @@
 import { projectFiles } from 'archunit'
 
-// Packages are empty for now: allow rules that match zero files.
 const options = { allowEmptyTests: true }
 
 describe('Hexagonal architecture', () => {
