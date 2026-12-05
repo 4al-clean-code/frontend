@@ -22,6 +22,18 @@ npm run dev
 
 L'application répond sur http://localhost:5173.
 
+### Connexion au backend
+
+En dev, les appels vers `/api/*` sont redirigés par Vite vers le backend (`http://localhost:8080`), sans le préfixe `/api` (ex. `/api/cards` → `/cards`). Lancer le backend avant le front.
+
+Backend sur un autre port :
+
+```bash
+API_PROXY_TARGET=http://localhost:8081 npm run dev
+```
+
+L'URL de base utilisée par le code est `VITE_API_URL` (défaut `/api`, voir `.env.example`). Pour la surcharger, copier `.env.example` en `.env`.
+
 Port 5173 déjà pris ? Changer le port :
 
 ```bash
