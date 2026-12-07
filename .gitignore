@@ -110,3 +110,4 @@ vite.config.ts.timestamp-*
 
 .idea
 dist
+.vitest
