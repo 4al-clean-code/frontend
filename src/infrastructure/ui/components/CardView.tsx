@@ -1,20 +1,15 @@
+import type { ReactNode } from 'react'
 import type { Card } from '../../../domain/Card'
 import { levelLabel } from '../../../domain/Level'
-import type { Comparison } from '../../../domain/Metric'
+import { formatThreshold } from './metricFormat'
 import { PANEL_CLASS } from './styles'
-
-const COMPARISON_SYMBOLS: Readonly<Record<Comparison, string>> = {
-  AT_LEAST: '≥',
-  AT_MOST: '≤',
-}
-
-const UNITLESS = '—'
 
 interface CardViewProps {
   readonly card: Card
+  readonly children?: ReactNode
 }
 
-export function CardView({ card }: CardViewProps) {
+export function CardView({ card, children }: CardViewProps) {
   return (
     <article className={`${PANEL_CLASS} h-full`} aria-label={card.module.value}>
       <div className="flex items-start justify-between gap-3">
@@ -27,16 +22,17 @@ export function CardView({ card }: CardViewProps) {
         <dt className="text-gray-500">Métrique</dt>
         <dd>{card.metric.label}</dd>
         <dt className="text-gray-500">Seuil</dt>
-        <dd>{formatThreshold(card)}</dd>
+        <dd>{formatThreshold(card.metric, card.threshold.value)}</dd>
         <dt className="text-gray-500">Dernière revue</dt>
         <dd>{card.lastReviewDate ?? 'Jamais'}</dd>
       </dl>
       <TagList card={card} />
+      {children}
     </article>
   )
 }
 
-function TagList({ card }: CardViewProps) {
+function TagList({ card }: { readonly card: Card }) {
   if (card.tags.length === 0) {
     return <p className="mt-4 text-xs text-gray-400">Aucun tag</p>
   }
@@ -49,11 +45,5 @@ function TagList({ card }: CardViewProps) {
       ))}
     </ul>
   )
-}
-
-function formatThreshold(card: Card): string {
-  const symbol = COMPARISON_SYMBOLS[card.metric.comparison]
-  const unit = card.metric.unit === UNITLESS ? '' : ` ${card.metric.unit}`
-  return `${symbol} ${card.threshold.value}${unit}`
 }
 

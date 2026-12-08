@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { aCard } from '../../../application/fake/cards'
 import { InMemoryCardGateway } from '../../../application/fake/InMemoryCardGateway'
 import type { CardGateway } from '../../../application/port/CardGateway'
@@ -10,13 +11,15 @@ import { CardsPage } from './CardsPage'
 
 function renderPage(gateway: CardGateway) {
   render(
-    <CardsPage
-      services={{
-        listCards: new ListCardsService(gateway),
-        createCard: new CreateCardService(gateway),
-        listMetrics: new ListMetricsService(),
-      }}
-    />,
+    <MemoryRouter>
+      <CardsPage
+        services={{
+          listCards: new ListCardsService(gateway),
+          createCard: new CreateCardService(gateway),
+          listMetrics: new ListMetricsService(),
+        }}
+      />
+    </MemoryRouter>,
   )
 }
 
