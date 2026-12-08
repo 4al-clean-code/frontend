@@ -40,7 +40,7 @@ describe('HttpReviewSessionGateway', () => {
     }])
     await expect(gateway.startSession('2028-02-27')).rejects.toMatchObject<SessionAlreadyExistsException>({
       name: 'SessionAlreadyExistsException',
-      message: 'Une session de revue a déjà été réalisée le 2028-02-27',
+      message: 'Une session de revue a déjà été réalisée le 27 février 2028',
     })
   })
 })

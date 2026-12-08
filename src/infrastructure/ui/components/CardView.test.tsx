@@ -41,6 +41,6 @@ describe('CardView', () => {
 
     expect(view.getByText('≤ 20 lignes')).toBeInTheDocument()
     expect(view.getByText('Niveau 2')).toBeInTheDocument()
-    expect(view.getByText('2026-12-08')).toBeInTheDocument()
+    expect(view.getByText('8 décembre 2026')).toBeInTheDocument()
   })
 })

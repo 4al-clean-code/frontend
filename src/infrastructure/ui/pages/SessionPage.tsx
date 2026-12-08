@@ -4,6 +4,7 @@ import type {
   ActiveReviewSession,
   StartReviewSessionService,
 } from '../../../application/service/StartReviewSessionService'
+import { formatLongDate } from '../../../domain/localDate'
 import { ErrorAlert } from '../components/ErrorAlert'
 import { errorMessage } from '../components/errorMessage'
 import { PageHeader } from '../components/PageHeader'
@@ -76,7 +77,7 @@ function SessionSummary({ activeSession }: { readonly activeSession: ActiveRevie
   const proposedCount = activeSession.session.proposedCardIds.length
   return (
     <div>
-      <h2 className="text-base font-semibold">Session du {activeSession.session.date}</h2>
+      <h2 className="text-base font-semibold">Session du {formatLongDate(activeSession.session.date)}</h2>
       <p className="text-sm text-gray-500">
         {reviewedCount} / {proposedCount} fiches revues
       </p>

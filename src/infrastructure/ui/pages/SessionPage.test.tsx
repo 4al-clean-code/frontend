@@ -11,6 +11,7 @@ import { ReviewSession } from '../../../domain/ReviewSession'
 import { SessionPage } from './SessionPage'
 
 const today = '2028-02-27'
+const formattedToday = '27 février 2028'
 
 function renderPage(dueCards: readonly Card[], reviewSessionStore = new InMemoryReviewSessionStore()) {
   const reviewSessionGateway = new InMemoryReviewSessionGateway(today, dueCards)
@@ -44,7 +45,7 @@ describe('SessionPage', () => {
 
     startSession()
 
-    expect(await screen.findByRole('heading', { name: `Session du ${today}` })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: `Session du ${formattedToday}` })).toBeInTheDocument()
     expect(screen.getByText('0 / 1 fiches revues')).toBeInTheDocument()
     const card = within(screen.getByRole('article', { name: 'src/test_coverage.ts' }))
     expect(card.getByRole('link', { name: 'Revoir' })).toHaveAttribute('href', `/session/${dueCard.id.value}`)
@@ -61,11 +62,11 @@ describe('SessionPage', () => {
   it('refuses a second session on the same day', async () => {
     renderPage([])
     startSession()
-    await screen.findByRole('heading', { name: `Session du ${today}` })
+    await screen.findByRole('heading', { name: `Session du ${formattedToday}` })
 
     startSession()
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(`Une session de revue a déjà été réalisée le ${today}`)
+    expect(await screen.findByRole('alert')).toHaveTextContent(`Une session de revue a déjà été réalisée le ${formattedToday}`)
   })
 
   it('resumes the current session and marks the reviewed cards', async () => {

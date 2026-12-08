@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Card } from '../../../domain/Card'
 import { levelLabel } from '../../../domain/Level'
+import { formatLongDate } from '../../../domain/localDate'
 import { formatThreshold } from './metricFormat'
 import { PANEL_CLASS } from './styles'
 
@@ -24,7 +25,7 @@ export function CardView({ card, children }: CardViewProps) {
         <dt className="text-gray-500">Seuil</dt>
         <dd>{formatThreshold(card.metric, card.threshold.value)}</dd>
         <dt className="text-gray-500">Dernière revue</dt>
-        <dd>{card.lastReviewDate ?? 'Jamais'}</dd>
+        <dd>{card.lastReviewDate === null ? 'Jamais' : formatLongDate(card.lastReviewDate)}</dd>
       </dl>
       <TagList card={card} />
       {children}
