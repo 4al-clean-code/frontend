@@ -38,4 +38,6 @@ export function createContainer(options: ContainerOptions = {}) {
   }
 }
 
+export type Services = ReturnType<typeof createContainer>
+
 export const container = createContainer()
