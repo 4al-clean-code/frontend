@@ -1,6 +1,7 @@
 import type { CardGateway } from './application/port/CardGateway'
 import { CreateCardService } from './application/service/CreateCardService'
 import { EvaluateMeasureService } from './application/service/EvaluateMeasureService'
+import { GetCurrentReviewSessionService } from './application/service/GetCurrentReviewSessionService'
 import { ListCardsService } from './application/service/ListCardsService'
 import { ListMetricsService } from './application/service/ListMetricsService'
 import { ReviewCardService } from './application/service/ReviewCardService'
@@ -33,6 +34,7 @@ export function createContainer(options: ContainerOptions = {}) {
     createCard: new CreateCardService(cardGateway),
     listCards: new ListCardsService(cardGateway),
     startReviewSession: new StartReviewSessionService(reviewSessionGateway, reviewSessionStore),
+    currentReviewSession: new GetCurrentReviewSessionService(cardGateway, reviewSessionStore),
     evaluateMeasure: new EvaluateMeasureService(cardGateway),
     reviewCard: new ReviewCardService(cardGateway, reviewSessionStore),
   }
