@@ -27,10 +27,10 @@ describe('HttpReviewSessionGateway', () => {
     expect(proposal.cards).toHaveLength(1)
   })
 
-  it('sends an explicit date and translates 409 with the backend message', async () => {
+  it('sends an explicit date and translates 409 into its own message', async () => {
     const requestJson = vi.fn<JsonRequester>()
       .mockResolvedValueOnce(sessionResponse)
-      .mockRejectedValueOnce(new ApiError(409, 'session conflict from backend'))
+      .mockRejectedValueOnce(new ApiError(409, 'A review session already exists for date: 2028-02-27'))
     const gateway = new HttpReviewSessionGateway(requestJson)
 
     await gateway.startSession('2028-02-27')
@@ -40,7 +40,7 @@ describe('HttpReviewSessionGateway', () => {
     }])
     await expect(gateway.startSession('2028-02-27')).rejects.toMatchObject<SessionAlreadyExistsException>({
       name: 'SessionAlreadyExistsException',
-      message: 'session conflict from backend',
+      message: 'Une session de revue a déjà été réalisée le 2028-02-27',
     })
   })
 })
