@@ -19,9 +19,7 @@ export class HttpReviewSessionGateway implements ReviewSessionGateway {
     } catch (error) {
       if (error instanceof ApiError && error.status === 409) {
         const sessionDate = date ?? dateFromMessage(error.message) ?? localDateToday()
-        const conflict = new SessionAlreadyExistsException(sessionDate)
-        conflict.message = error.message
-        throw conflict
+        throw new SessionAlreadyExistsException(sessionDate)
       }
       throw error
     }

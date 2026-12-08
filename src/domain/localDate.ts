@@ -7,3 +7,9 @@ export function toEpochDay(date: string): number {
   }
   return midnight.getTime() / MILLISECONDS_PER_DAY
 }
+
+const LONG_DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
+
+export function formatLongDate(date: string): string {
+  return LONG_DATE_FORMAT.format(toEpochDay(date) * MILLISECONDS_PER_DAY)
+}

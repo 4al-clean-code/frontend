@@ -1,8 +1,20 @@
-function App() {
+import { Route, Routes } from 'react-router'
+import { container, type Services } from './container'
+import { CardsPage } from './infrastructure/ui/pages/CardsPage'
+import { ReviewPage } from './infrastructure/ui/pages/ReviewPage'
+import { SessionPage } from './infrastructure/ui/pages/SessionPage'
+
+interface AppProps {
+  readonly services?: Services
+}
+
+function App({ services = container }: AppProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-900">
-      <h1 className="text-4xl font-bold text-sky-400">Hello World</h1>
-    </main>
+    <Routes>
+      <Route path="/" element={<CardsPage services={services} />} />
+      <Route path="/session" element={<SessionPage services={services} />} />
+      <Route path="/session/:cardId" element={<ReviewPage services={services} />} />
+    </Routes>
   )
 }
 
