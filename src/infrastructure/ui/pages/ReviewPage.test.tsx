@@ -92,12 +92,12 @@ describe('ReviewPage', () => {
     expect(result.getByText('Niveau 2')).toBeInTheDocument()
   })
 
-  it('shows the domain error of an invalid measure', async () => {
+  it('refuses a negative measure before evaluating it', async () => {
     renderReviewInSession(aCard('CYCLOMATIC_COMPLEXITY', 10))
 
     await evaluateMeasure('-1')
 
-    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(screen.getByRole('spinbutton')).toBeInvalid()
     expect(screen.queryByRole('region', { name: 'Évaluation' })).not.toBeInTheDocument()
   })
 

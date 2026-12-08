@@ -40,7 +40,7 @@ export function CreateCardForm({ metrics, onCreate }: CreateCardFormProps) {
         </label>
         <label className={LABEL_CLASS}>
           Seuil
-          <input className={FIELD_CLASS} name="threshold" type="number" step="any" required />
+          <input className={FIELD_CLASS} name="threshold" type="number" min="0" step="any" required />
         </label>
         <label className={`${LABEL_CLASS} sm:col-span-2`}>
           Tags

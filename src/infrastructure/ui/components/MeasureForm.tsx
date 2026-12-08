@@ -18,7 +18,7 @@ export function MeasureForm({ metric, onEvaluate }: MeasureFormProps) {
     <form className="flex items-end gap-2" aria-label="Mesure" onSubmit={handleSubmit}>
       <label className={`${LABEL_CLASS} flex-1`}>
         Mesure obtenue ({metric.label})
-        <input className={FIELD_CLASS} name="measure" type="number" step="any" required />
+        <input className={FIELD_CLASS} name="measure" type="number" min="0" step="any" required />
       </label>
       <button className={SECONDARY_BUTTON_CLASS} type="submit">
         Évaluer
