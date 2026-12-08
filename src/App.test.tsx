@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import App from './App'
 import { createContainer } from './container'
@@ -11,11 +11,13 @@ describe('App', () => {
   ])('renders %s as %s', async (path, title) => {
     const services = createContainer({ requestJson: async () => [] })
 
-    render(
-      <MemoryRouter initialEntries={[path]}>
-        <App services={services} />
-      </MemoryRouter>,
-    )
+    await act(async () => {
+      render(
+        <MemoryRouter initialEntries={[path]}>
+          <App services={services} />
+        </MemoryRouter>,
+      )
+    })
 
     expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument()
   })

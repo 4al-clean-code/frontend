@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { aCard } from '../../../application/fake/cards'
 import { InMemoryCardGateway } from '../../../application/fake/InMemoryCardGateway'
@@ -56,8 +56,9 @@ describe('CardsPage', () => {
     expect(await screen.findByText('Aucune fiche.')).toBeInTheDocument()
   })
 
-  it('offers every metric of the catalog', () => {
+  it('offers every metric of the catalog', async () => {
     renderPageWith([])
+    await screen.findByText('Aucune fiche.')
 
     const options = within(screen.getByLabelText('Métrique')).getAllByRole('option')
     expect(options.map((option) => option.textContent)).toEqual([
@@ -98,7 +99,9 @@ describe('CardsPage', () => {
 
     filterByTags('backend')
 
-    await expect.poll(() => screen.queryByRole('article', { name: 'src/duplication_rate.ts' })).toBeNull()
+    await waitFor(() => {
+      expect(screen.queryByRole('article', { name: 'src/duplication_rate.ts' })).not.toBeInTheDocument()
+    })
     expect(screen.getByRole('article', { name: 'src/test_coverage.ts' })).toBeInTheDocument()
   })
 
