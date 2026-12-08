@@ -12,7 +12,7 @@ function App({ services = container }: AppProps) {
   return (
     <Routes>
       <Route path="/" element={<CardsPage services={services} />} />
-      <Route path="/session" element={<SessionPage />} />
+      <Route path="/session" element={<SessionPage services={services} />} />
       <Route path="/session/:cardId" element={<ReviewPage />} />
     </Routes>
   )
