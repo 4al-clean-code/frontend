@@ -1,8 +1,12 @@
+import { Route, Routes } from 'react-router'
+
 function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-900">
-      <h1 className="text-4xl font-bold text-sky-400">Hello World</h1>
-    </main>
+    <Routes>
+      <Route path="/" element={<h1>Cartes</h1>} />
+      <Route path="/session" element={<h1>Session</h1>} />
+      <Route path="/session/:cardId" element={<h1>Revue</h1>} />
+    </Routes>
   )
 }
 
