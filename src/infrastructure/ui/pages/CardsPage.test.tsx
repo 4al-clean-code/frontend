@@ -75,7 +75,8 @@ describe('CardsPage', () => {
     expect(card.getByText('Complexité cyclomatique maximale')).toBeInTheDocument()
     expect(card.getByText('≤ 10')).toBeInTheDocument()
     expect(card.getByText('Niveau 1')).toBeInTheDocument()
-    expect(card.getByText('backend, domaine')).toBeInTheDocument()
+    expect(card.getByText('backend')).toBeInTheDocument()
+    expect(card.getByText('domaine')).toBeInTheDocument()
     expect(screen.getByLabelText('Module')).toHaveValue('')
   })
 

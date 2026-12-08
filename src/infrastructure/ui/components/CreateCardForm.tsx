@@ -2,6 +2,7 @@ import type { FormEvent } from 'react'
 import type { CreateCardCommand } from '../../../application/service/CreateCardService'
 import type { Metric } from '../../../domain/Metric'
 import { parseTags, readText } from './formData'
+import { FIELD_CLASS, LABEL_CLASS, PANEL_CLASS, PRIMARY_BUTTON_CLASS } from './styles'
 
 interface CreateCardFormProps {
   readonly metrics: readonly Metric[]
@@ -19,38 +20,38 @@ export function CreateCardForm({ metrics, onCreate }: CreateCardFormProps) {
   }
 
   return (
-    <form aria-label="Nouvelle fiche" onSubmit={(event) => void handleSubmit(event)}>
-      <fieldset>
-        <legend>Nouvelle fiche</legend>
-        <p>
-          <label>
-            Module <input name="module" placeholder="src/order/OrderService.ts" required />
-          </label>
-        </p>
-        <p>
-          <label>
-            Métrique{' '}
-            <select name="metricCode" required>
-              {metrics.map((metric) => (
-                <option key={metric.code} value={metric.code}>
-                  {metric.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        </p>
-        <p>
-          <label>
-            Seuil <input name="threshold" type="number" step="any" required />
-          </label>
-        </p>
-        <p>
-          <label>
-            Tags <input name="tags" placeholder="backend, domaine" />
-          </label>
-        </p>
-        <button type="submit">Créer la fiche</button>
-      </fieldset>
+    <form className={PANEL_CLASS} aria-label="Nouvelle fiche" onSubmit={(event) => void handleSubmit(event)}>
+      <h2 className="text-base font-semibold">Nouvelle fiche</h2>
+      <p className="mt-1 text-sm text-gray-500">La fiche démarre au niveau 1.</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <label className={`${LABEL_CLASS} sm:col-span-2`}>
+          Module
+          <input className={FIELD_CLASS} name="module" placeholder="src/order/OrderService.ts" required />
+        </label>
+        <label className={LABEL_CLASS}>
+          Métrique
+          <select className={FIELD_CLASS} name="metricCode" required>
+            {metrics.map((metric) => (
+              <option key={metric.code} value={metric.code}>
+                {metric.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={LABEL_CLASS}>
+          Seuil
+          <input className={FIELD_CLASS} name="threshold" type="number" step="any" required />
+        </label>
+        <label className={`${LABEL_CLASS} sm:col-span-2`}>
+          Tags
+          <input className={FIELD_CLASS} name="tags" placeholder="backend, domaine" />
+        </label>
+      </div>
+      <div className="mt-5 flex justify-end">
+        <button className={PRIMARY_BUTTON_CLASS} type="submit">
+          Créer la fiche
+        </button>
+      </div>
     </form>
   )
 }

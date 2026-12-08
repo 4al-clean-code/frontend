@@ -61,13 +61,28 @@ export function CardsPage({ services }: CardsPageProps) {
   }
 
   return (
-    <main>
-      <h1>Cartes</h1>
-      {error !== null && <p role="alert">{error}</p>}
-      <CreateCardForm metrics={services.listMetrics.listMetrics()} onCreate={createCard} />
-      <h2>Fiches</h2>
-      <TagFilterForm onFilter={filterByTags} />
-      <CardList cards={cards} />
-    </main>
+    <>
+      <header className="border-b border-gray-200 bg-white">
+        <div className="mx-auto max-w-4xl px-4 py-5">
+          <h1 className="text-2xl font-bold tracking-tight">Cartes</h1>
+          <p className="text-sm text-gray-500">Fiches de revue de code et leur niveau.</p>
+        </div>
+      </header>
+      <main className="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-8">
+        {error !== null && (
+          <p className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+            {error}
+          </p>
+        )}
+        <CreateCardForm metrics={services.listMetrics.listMetrics()} onCreate={createCard} />
+        <section className="flex flex-col gap-4" aria-labelledby="cards-heading">
+          <h2 id="cards-heading" className="text-lg font-semibold">
+            Fiches
+          </h2>
+          <TagFilterForm onFilter={filterByTags} />
+          <CardList cards={cards} />
+        </section>
+      </main>
+    </>
   )
 }

@@ -8,6 +8,12 @@ function renderCard(card: ReturnType<typeof aCard>) {
   return within(screen.getByRole('article', { name: card.module.value }))
 }
 
+function tagsOf(view: ReturnType<typeof renderCard>) {
+  return within(view.getByRole('list', { name: 'Tags' }))
+    .getAllByRole('listitem')
+    .map((tag) => tag.textContent)
+}
+
 describe('CardView', () => {
   it('shows the module, metric, threshold and level of a new card', () => {
     const view = renderCard(aCard('TEST_COVERAGE', 80, ['backend', 'domain']))
@@ -17,14 +23,14 @@ describe('CardView', () => {
     expect(view.getByText('≥ 80 %')).toBeInTheDocument()
     expect(view.getByText('Niveau 1')).toBeInTheDocument()
     expect(view.getByText('Jamais')).toBeInTheDocument()
-    expect(view.getByText('backend, domain')).toBeInTheDocument()
+    expect(tagsOf(view)).toEqual(['backend', 'domain'])
   })
 
   it('omits the unit for unitless metrics and shows cards without tags', () => {
     const view = renderCard(aCard('CYCLOMATIC_COMPLEXITY', 10))
 
     expect(view.getByText('≤ 10')).toBeInTheDocument()
-    expect(view.getByText('Aucun')).toBeInTheDocument()
+    expect(view.getByText('Aucun tag')).toBeInTheDocument()
   })
 
   it('shows the level and date reached after a review', () => {
