@@ -34,7 +34,9 @@ export function createRequestJson(
   return async (path, init = {}) => {
     const headers = new Headers(init.headers)
     headers.set('Accept', 'application/json')
-    headers.set('Content-Type', 'application/json')
+    if (init.body !== undefined && init.body !== null) {
+      headers.set('Content-Type', 'application/json')
+    }
     const timeoutSignal = AbortSignal.timeout(timeoutMs)
     const signal = init.signal === null || init.signal === undefined
       ? timeoutSignal

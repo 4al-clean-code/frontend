@@ -1,7 +1,7 @@
 import { ApiError, ApiInvalidJsonError, ApiNetworkError, createRequestJson } from './httpClient'
 
 describe('requestJson', () => {
-  it('adds the API base URL, JSON headers, and a timeout signal', async () => {
+  it('adds the API base URL, the Accept header, and a timeout signal', async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response('{"ok":true}'))
     const requestJson = createRequestJson(fetcher, '/api', 2_000)
 
@@ -10,8 +10,18 @@ describe('requestJson', () => {
     const [url, init] = fetcher.mock.calls[0]
     expect(url).toBe('/api/cards')
     expect(new Headers(init?.headers).get('accept')).toBe('application/json')
-    expect(new Headers(init?.headers).get('content-type')).toBe('application/json')
+    expect(new Headers(init?.headers).has('content-type')).toBe(false)
     expect(init?.signal).toBeInstanceOf(AbortSignal)
+  })
+
+  it('declares a JSON content type only when a body is sent', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response('{"ok":true}'))
+    const requestJson = createRequestJson(fetcher, '/api', 2_000)
+
+    await requestJson('/cards', { method: 'POST', body: '{}' })
+
+    const [, init] = fetcher.mock.calls[0]
+    expect(new Headers(init?.headers).get('content-type')).toBe('application/json')
   })
 
   it('returns an ApiError with the server message for an HTTP error', async () => {
