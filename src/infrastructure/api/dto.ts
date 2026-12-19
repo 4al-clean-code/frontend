@@ -19,9 +19,9 @@ export interface CardDto {
   readonly module: string
   readonly metric: string
   readonly threshold: number
-  readonly tags: readonly string[]
+  readonly tags?: readonly string[]
   readonly level: Level
-  readonly lastReviewDate: string | null
+  readonly lastReviewDate?: string | null
 }
 
 export interface EvaluationDto {
@@ -53,9 +53,9 @@ export function parseCard(json: unknown): Card {
   const module = string(dto.module, 'card.module')
   const metric = string(dto.metric, 'card.metric')
   const threshold = finiteNumber(dto.threshold, 'card.threshold')
-  const tags = array(dto.tags, 'card.tags').map((tag) => new Tag(string(tag, 'card.tags[]')))
+  const tags = array(dto.tags ?? [], 'card.tags').map((tag) => new Tag(string(tag, 'card.tags[]')))
   const level = cardLevel(dto.level, 'card.level')
-  const lastReviewDate = dto.lastReviewDate === null
+  const lastReviewDate = dto.lastReviewDate === null || dto.lastReviewDate === undefined
     ? null
     : validDate(string(dto.lastReviewDate, 'card.lastReviewDate'), 'card.lastReviewDate')
 

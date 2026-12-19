@@ -39,6 +39,15 @@ describe('API DTO parsers', () => {
     expect(card.tags.map((tag) => tag.value)).toEqual(['backend'])
   })
 
+  it('accepts a card without the optional tags and lastReviewDate fields', () => {
+    const { tags: _tags, lastReviewDate: _lastReviewDate, ...minimalCard } = cardDto
+
+    const card = parseCard(minimalCard)
+
+    expect(card.tags).toEqual([])
+    expect(card.lastReviewDate).toBeNull()
+  })
+
   it.each(invalidCards)('rejects invalid card data at $field', ({ value }) => {
     expect(() => parseCard(value)).toThrow()
   })
