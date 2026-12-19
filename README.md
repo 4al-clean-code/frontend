@@ -75,6 +75,25 @@ npm run coverage
 
 Le rapport est généré dans `coverage/index.html`.
 
+## Test end-to-end (bonus 2)
+
+Scénario écrit en Gherkin ([e2e/features/promotion.feature](e2e/features/promotion.feature)) et exécuté avec Playwright et playwright-bdd ; les étapes sont dans `e2e/steps/`. Il crée une fiche, démarre la session du jour, revoit la fiche avec une mesure conforme puis vérifie qu'elle passe au niveau 2.
+
+Prérequis : Java 25 et Maven, avec le [backend](https://github.com/4al-clean-code/backend) cloné à côté du front (`../backend`).
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:e2e
+```
+
+Le test démarre lui-même le backend (port 8180, base SQLite temporaire vidée à chaque lancement) et le front (port 5180). Variables utiles :
+
+- `BACKEND_DIR` : dossier du backend s'il n'est pas dans `../backend`
+- `PLAYWRIGHT_CHANNEL=chrome` : utiliser le Chrome installé au lieu de télécharger Chromium
+
+Le rapport HTML est généré dans `playwright-report/` (`npx playwright show-report`).
+
 ## Architecture
 
 Le code suit une architecture hexagonale, vérifiée par `src/architecture.test.ts` :

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "test:e2e": "bddgen && playwright test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -20,6 +21,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.6",
@@ -30,6 +32,7 @@
     "archunit": "2.1.31",
     "jsdom": "^29.1.1",
     "oxlint": "^1.94.0",
+    "playwright-bdd": "^10.0.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

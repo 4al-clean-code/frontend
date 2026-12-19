@@ -111,3 +111,7 @@ vite.config.ts.timestamp-*
 .idea
 dist
 .vitest
+
+.features-gen
+playwright-report
+test-results
