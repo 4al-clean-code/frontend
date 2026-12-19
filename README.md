@@ -1,6 +1,8 @@
 # Clean Code Frontend
 
-Application React + TypeScript (Vite), stylée avec Tailwind CSS v4.
+Application React + TypeScript (Vite), stylée avec Tailwind CSS v4, du projet « Revue de code espacée ». Elle appelle une API qui respecte le contrat `Swagger.yaml` fourni avec l'énoncé.
+
+Backend associé : https://github.com/4al-clean-code/backend
 
 ## Prérequis
 
@@ -8,9 +10,11 @@ Application React + TypeScript (Vite), stylée avec Tailwind CSS v4.
 - npm (`npm -v`)
 - Docker et Docker Compose (optionnel, pour lancer via Docker)
 
-## Installer les dépendances
+## Installer
 
 ```bash
+git clone https://github.com/4al-clean-code/frontend.git
+cd frontend
 npm install
 ```
 
@@ -24,7 +28,7 @@ L'application répond sur http://localhost:5173.
 
 ### Connexion au backend
 
-En dev, les appels vers `/api/*` sont redirigés par Vite vers le backend (`http://localhost:8080`), sans le préfixe `/api` (ex. `/api/cards` → `/cards`). Lancer le backend avant le front.
+En dev, les appels vers `/api/*` sont redirigés par Vite vers le backend (`http://localhost:8080`), sans le préfixe `/api` (ex. `/api/cards` → `/cards`). Lancer le [backend](https://github.com/4al-clean-code/backend) avant le front (`mvn spring-boot:run`, port 8080).
 
 Backend sur un autre port :
 
@@ -47,6 +51,15 @@ Tests avec Vitest et Testing Library, plus les règles d'architecture hexagonale
 ```bash
 npm test
 ```
+
+| Suite | Emplacement | Ce qui est testé |
+|---|---|---|
+| Domaine | `src/domain/*.test.ts` | Objets valeur, niveaux, écarts, conformité, session |
+| Application | `src/application/**/*.test.ts` | Cas d'usage avec des gateways en mémoire (`application/fake`) |
+| API | `src/infrastructure/api/*.test.ts` | Appels HTTP, lecture des réponses, erreurs du contrat |
+| Session | `src/infrastructure/session/*.test.ts` | Sauvegarde de la session en cours dans `sessionStorage` |
+| UI | `src/infrastructure/ui/**/*.test.tsx` | Pages et composants (Testing Library) |
+| Architecture | `src/architecture.test.ts` | Règles de dépendance entre couches |
 
 En mode watch :
 
@@ -98,4 +111,10 @@ L'application (build de production servi par nginx) répond sur http://localhost
 
 ```bash
 FRONTEND_PORT=5174 docker compose up --build
+```
+
+L'URL du backend est figée au build (`VITE_API_URL`, défaut `http://localhost:8080`). Le navigateur appelle cette URL directement, le backend doit donc autoriser l'origine du front (CORS). Pour un autre backend :
+
+```bash
+VITE_API_URL=http://localhost:9090 docker compose up --build
 ```
